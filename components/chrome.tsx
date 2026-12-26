@@ -90,7 +90,10 @@ export function Header() {
         <div className="overlay" onClick={() => setMenuOpen(false)}>
           <aside className="mobile-menu" onClick={(e) => e.stopPropagation()}>
             <div className="drawer-head">
-              <strong>{t("brand")}</strong>
+              <Link href="/" className="logo drawer-logo" aria-label="Khizana" onClick={() => setMenuOpen(false)}>
+                <span className="logo-mark">{lang === "ar" ? "خ" : "K"}</span>
+                <span>{t("brand")}<small>KHIZANA</small></span>
+              </Link>
               <button className="icon-btn" aria-label={t("close")} onClick={() => setMenuOpen(false)}><Icon name="close" /></button>
             </div>
             {nav.map((n) => (
