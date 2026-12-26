@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { gallery, money, PRODUCTS, productById } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import { Icon } from "@/components/icons";
 import { ProductCard } from "@/components/chrome";
 
 export default function ProductPage({ params }: { params: { id: string } }) {
@@ -23,7 +24,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       <main>
         <section className="page-narrow">
           <div className="empty-state">
-            <span>🧺</span>
+            
             <h3>{t("productNotFound")}</h3>
             <p>{t("productNotFoundText")}</p>
             <Link className="btn btn-olive" href="/shop">{t("backToShop")}</Link>
@@ -74,7 +75,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           <div className="detail-body">
             <span className="product-cat">{t(product.category)}{product.badge ? ` · ${product.badge[lang]}` : ""}</span>
             <h1 className="detail-title">{product.name[lang]}</h1>
-            <span className="rating">{"★".repeat(Math.round(product.rating))} {product.rating.toFixed(1)} · {product.reviews} {t("reviewsWord")}</span>
+            <span className="rating"><Icon name="star" size={15} filled /> {product.rating.toFixed(1)} · {product.reviews} {t("reviewsWord")}</span>
             <div className="price-row big">
               <strong>{money(product.price)}</strong>
               {product.oldPrice && (
@@ -85,7 +86,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               )}
             </div>
             <p className={product.stock <= 8 ? "stock low" : "stock"} style={{ marginInlineStart: 0 }}>
-              {product.stock <= 8 ? `⚠ ${t("hurry", { n: product.stock })}` : `✓ ${t("readyToShip")}`}
+              {product.stock <= 8 ? t("hurry", { n: product.stock }) : t("readyToShip")}
             </p>
 
             <h4>{t("color")}: {color[lang]}</h4>
@@ -99,7 +100,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
             <div className="size-head" id="size-picker">
               <h4>{t("size")}{size ? `: ${sizeLabel(size)}` : ""}</h4>
-              <Link className="text-link" href="/size-guide">📏 {t("sizeGuide")}</Link>
+              <Link className="text-link" href="/size-guide"><Icon name="ruler" size={18} /> {t("sizeGuide")}</Link>
             </div>
             <div className={`option-row ${sizeError ? "shake" : ""}`}>
               {product.sizes.map((s) => (
@@ -108,7 +109,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                 </button>
               ))}
             </div>
-            {sizeError && <p className="error-msg">⚠ {t("sizeWarning")}</p>}
+            {sizeError && <p className="error-msg"><Icon name="alert" size={18} /> {t("sizeWarning")}</p>}
 
             <div className="detail-actions">
               <div className="qty-picker" aria-label={t("quantity")}>
@@ -118,7 +119,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               </div>
               <button className="btn btn-olive grow" onClick={() => add(false)}>{t("addToBag")} · {money(product.price * qty)}</button>
               <button className={`icon-btn fav-big ${isFav(product.id) ? "on" : ""}`} aria-label={t("wishlist")} onClick={() => toggleFav(product)}>
-                {isFav(product.id) ? "♥" : "♡"}
+                <Icon name="heart" size={22} filled={isFav(product.id)} />
               </button>
             </div>
             <button className="btn btn-outline wide" onClick={() => add(true)}>{t("checkout")}</button>

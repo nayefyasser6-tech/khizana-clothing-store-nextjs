@@ -66,10 +66,10 @@ export function InfoPage({ kind, titleKey }: { kind: keyof typeof CONTENT; title
 export function AboutPage() {
   const { t, lang } = useStore();
   const values = [
-    { icon: "🧵", en: ["Natural fabrics", "Cotton, linen and wool chosen to breathe and last."], ar: ["خامات طبيعية", "قطن وكتان وصوف مختارة لتتنفس وتدوم."] },
-    { icon: "🎨", en: ["Earthy palette", "Olive and beige tones that pair with everything you own."], ar: ["ألوان الأرض", "درجات زيتية وبيج تنسجم مع كل ما في خزانتك."] },
-    { icon: "♻️", en: ["Made to keep", "Pieces designed to be repaired and worn for seasons."], ar: ["صُنعت لتبقى", "قطع مصممة لتُصلَح وتُلبس مواسم طويلة."] },
-    { icon: "🤝", en: ["Honest pricing", "Clear prices, free shipping over $150 and easy returns."], ar: ["أسعار صادقة", "أسعار واضحة وشحن مجاني فوق $150 وإرجاع سهل."] },
+    { en: ["Natural fabrics", "Cotton, linen and wool chosen to breathe and last."], ar: ["خامات طبيعية", "قطن وكتان وصوف مختارة لتتنفس وتدوم."] },
+    { en: ["Earthy palette", "Olive and beige tones that pair with everything you own."], ar: ["ألوان الأرض", "درجات زيتية وبيج تنسجم مع كل ما في خزانتك."] },
+    { en: ["Made to keep", "Pieces designed to be repaired and worn for seasons."], ar: ["صُنعت لتبقى", "قطع مصممة لتُصلَح وتُلبس مواسم طويلة."] },
+    { en: ["Honest pricing", "Clear prices, free shipping over $150 and easy returns."], ar: ["أسعار صادقة", "أسعار واضحة وشحن مجاني فوق $150 وإرجاع سهل."] },
   ];
   return (
     <main>
@@ -87,8 +87,8 @@ export function AboutPage() {
       </section>
       <section className="features reveal" style={{ paddingTop: 0 }}>
         {values.map((v) => (
-          <div key={v.icon} className="feature static">
-            <span>{v.icon}</span>
+          <div key={v.en[0]} className="feature static">
+            
             <strong>{v[lang][0]}</strong>
             <p>{v[lang][1]}</p>
           </div>

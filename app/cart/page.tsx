@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FREE_SHIPPING, money, productById } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import { Icon } from "@/components/icons";
 import { PageHead } from "@/components/chrome";
 
 export default function CartPage() {
@@ -15,7 +16,7 @@ export default function CartPage() {
       <section className="page-narrow">
         {detailed.length === 0 ? (
           <div className="empty-state">
-            <span>👜</span>
+            
             <h3>{t("bagEmpty")}</h3>
             <p>{t("bagEmptyText")}</p>
             <Link className="btn btn-olive" href="/shop">{t("browseNew")}</Link>
@@ -48,7 +49,7 @@ export default function CartPage() {
             <aside className="summary-card">
               <div className="free-ship">
                 {subtotal >= FREE_SHIPPING
-                  ? <p>🎉 <strong>{t("freeShipWon")}</strong></p>
+                  ? <p><Icon name="check" size={18} /> <strong>{t("freeShipWon")}</strong></p>
                   : <p>{t("freeShipAway", { amount: money(FREE_SHIPPING - subtotal) })}</p>}
                 <div className="progress"><i style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING) * 100)}%` }} /></div>
               </div>

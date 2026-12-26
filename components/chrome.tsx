@@ -1,21 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { money, Product } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import { Icon } from "./icons";
 
 export function Header() {
   const { t, lang, setLang, cartCount, favorites, user } = useStore();
   const pathname = usePathname();
+  const router = useRouter();
+  const [drawerQuery, setDrawerQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 30);
+      if (y < 140) setHeaderHidden(false);
+      else if (y > lastY + 6) setHeaderHidden(true);
+      else if (y < lastY - 6) setHeaderHidden(false);
+      lastY = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -48,9 +60,8 @@ export function Header() {
 
   return (
     <>
-      <div className="topbar">{t("topbar")}</div>
-      <header className={`header ${scrolled ? "scrolled" : ""}`}>
-        <button className="icon-btn menu-btn" aria-label={t("menu")} onClick={() => setMenuOpen(true)}>☰</button>
+      <header className={`header ${scrolled ? "scrolled" : ""} ${headerHidden && !menuOpen && !langOpen ? "header-hidden" : ""}`}>
+        <button className="icon-btn menu-btn" aria-label={t("menu")} onClick={() => setMenuOpen(true)}><Icon name="menu" /></button>
         <Link href="/" className="logo" aria-label="Khizana">
           <span className="logo-mark">{lang === "ar" ? "خ" : "K"}</span>
           <span>{t("brand")}<small>KHIZANA</small></span>
@@ -62,7 +73,7 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <div className="lang-wrap" ref={langRef}>
-            <button className="icon-btn globe-btn" onClick={() => setLangOpen(!langOpen)} aria-label="Language / اللغة" aria-haspopup="menu" aria-expanded={langOpen}>🌐</button>
+            <button className="icon-btn globe-btn" onClick={() => setLangOpen(!langOpen)} aria-label="Language / اللغة" aria-haspopup="menu" aria-expanded={langOpen}><Icon name="globe" size={24} /></button>
             {langOpen && (
               <div className="lang-menu" role="menu">
                 <button role="menuitem" className={lang === "en" ? "on" : ""} onClick={() => { setLang("en"); setLangOpen(false); }}>English {lang === "en" && "✓"}</button>
@@ -70,10 +81,8 @@ export function Header() {
               </div>
             )}
           </div>
-          <Link className="icon-btn" href="/login" aria-label={t("login")}>{user ? "👤" : "🔑"}</Link>
-          <Link className="icon-btn" href="/shop" aria-label={t("search")}>⌕</Link>
-          <Link className="icon-btn" href="/wishlist" aria-label={t("wishlist")}>♡{favorites.length > 0 && <em>{favorites.length}</em>}</Link>
-          <Link className="icon-btn" href="/cart" aria-label={t("cart")}>👜{cartCount > 0 && <em>{cartCount}</em>}</Link>
+          <Link className="icon-btn" href="/wishlist" aria-label={t("wishlist")}><Icon name="heart" />{favorites.length > 0 && <em>{favorites.length}</em>}</Link>
+          <Link className="icon-btn" href="/cart" aria-label={t("cart")}><Icon name="bag" />{cartCount > 0 && <em>{cartCount}</em>}</Link>
         </div>
       </header>
 
@@ -82,7 +91,7 @@ export function Header() {
           <aside className="mobile-menu" onClick={(e) => e.stopPropagation()}>
             <div className="drawer-head">
               <strong>{t("brand")}</strong>
-              <button className="icon-btn" aria-label={t("close")} onClick={() => setMenuOpen(false)}>✕</button>
+              <button className="icon-btn" aria-label={t("close")} onClick={() => setMenuOpen(false)}><Icon name="close" /></button>
             </div>
             {nav.map((n) => (
               <Link key={n.href} href={n.href} className="menu-link" onClick={() => setMenuOpen(false)}>{n.label}<span>{lang === "ar" ? "←" : "→"}</span></Link>
@@ -93,9 +102,14 @@ export function Header() {
             <Link href="/contact" className="menu-link" onClick={() => setMenuOpen(false)}>{t("contact")}<span>{lang === "ar" ? "←" : "→"}</span></Link>
             <Link href="/wishlist" className="menu-link" onClick={() => setMenuOpen(false)}>{t("wishlist")} ({favorites.length})<span>{lang === "ar" ? "←" : "→"}</span></Link>
             <Link href="/cart" className="menu-link" onClick={() => setMenuOpen(false)}>{t("cart")} ({cartCount})<span>{lang === "ar" ? "←" : "→"}</span></Link>
+            <form className="drawer-search" onSubmit={(e) => { e.preventDefault(); sessionStorage.setItem("khizana-search", drawerQuery); setMenuOpen(false); router.push("/shop"); }}>
+              <Icon name="search" size={19} />
+              <input value={drawerQuery} onChange={(e) => setDrawerQuery(e.target.value)} placeholder={t("searchPlaceholder")} aria-label={t("search")} />
+              <button type="submit" className="btn btn-olive small">{t("search")}</button>
+            </form>
             <div className="drawer-lang">
-              <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>English</button>
-              <button className={lang === "ar" ? "on" : ""} onClick={() => setLang("ar")}>العربية</button>
+              <button className={lang === "en" ? "on" : ""} onClick={() => { setLang("en"); setMenuOpen(false); }}>English</button>
+              <button className={lang === "ar" ? "on" : ""} onClick={() => { setLang("ar"); setMenuOpen(false); }}>العربية</button>
             </div>
           </aside>
         </div>
@@ -170,7 +184,7 @@ export function ProductCard({ p }: { p: Product }) {
         </Link>
         {p.badge && <span className="badge">{p.badge[lang]}</span>}
         <button className={`fav-btn ${isFav(p.id) ? "on" : ""}`} aria-label={t("wishlist")} onClick={() => toggleFav(p)}>
-          {isFav(p.id) ? "♥" : "♡"}
+          <Icon name="heart" size={20} filled={isFav(p.id)} />
         </button>
         <div className="quick-actions">
           <button onClick={() => quickAdd(p)}>{t("quickAdd")}</button>
@@ -180,7 +194,7 @@ export function ProductCard({ p }: { p: Product }) {
       <div className="product-info">
         <span className="product-cat">{t(p.category)}</span>
         <Link className="product-name" href={href}>{p.name[lang]}</Link>
-        <span className="rating">{"★".repeat(Math.round(p.rating))} {p.rating.toFixed(1)} ({p.reviews})</span>
+        <span className="rating"><Icon name="star" size={15} filled /> {p.rating.toFixed(1)} ({p.reviews})</span>
         <span className="swatches">
           {p.colors.map((c) => <i key={c.key} style={{ background: c.hex }} title={c[lang]} />)}
         </span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { useStore } from "@/lib/store";
+import { Icon } from "@/components/icons";
 import { PageHead } from "@/components/chrome";
 
 export default function LoginPage() {
@@ -31,7 +32,7 @@ export default function LoginPage() {
         <div className="card-box login-card">
           {user ? (
             <div className="success">
-              <div className="success-icon">👤</div>
+              
               <h2>{t("loggedInAs", { name: user.name })}</h2>
               <p dir="ltr">{user.email}</p>
               <div className="checkout-nav">

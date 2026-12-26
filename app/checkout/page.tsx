@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { money, productById } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import { Icon } from "@/components/icons";
 import { PageHead } from "@/components/chrome";
 
 export default function CheckoutPage() {
@@ -70,7 +71,7 @@ export default function CheckoutPage() {
         <PageHead eyebrow={t("shop")} title={t("checkoutTitle")} />
         <section className="page-narrow">
           <div className="empty-state">
-            <span>👜</span>
+            
             <h3>{t("bagEmpty")}</h3>
             <p>{t("bagEmptyText")}</p>
             <Link className="btn btn-olive" href="/shop">{t("browseNew")}</Link>
@@ -99,7 +100,7 @@ export default function CheckoutPage() {
 
         <div className="cart-layout">
           <div className="card-box">
-            {error && <p className="error-msg">⚠ {error}</p>}
+            {error && <p className="error-msg"><Icon name="alert" size={18} /> {error}</p>}
 
             {step === 1 && (
               <div className="form-grid">
@@ -115,8 +116,8 @@ export default function CheckoutPage() {
             {step === 2 && (
               <>
                 <div className="pay-methods">
-                  <button className={form.method === "card" ? "on" : ""} onClick={() => setForm({ ...form, method: "card" })}>💳 {t("card")}</button>
-                  <button className={form.method === "cod" ? "on" : ""} onClick={() => setForm({ ...form, method: "cod" })}>💵 {t("cashOnDelivery")}</button>
+                  <button className={form.method === "card" ? "on" : ""} onClick={() => setForm({ ...form, method: "card" })}>{t("card")}</button>
+                  <button className={form.method === "cod" ? "on" : ""} onClick={() => setForm({ ...form, method: "cod" })}>{t("cashOnDelivery")}</button>
                 </div>
                 {form.method === "card" ? (
                   <>
@@ -144,7 +145,7 @@ export default function CheckoutPage() {
                     </div>
                   </>
                 ) : (
-                  <p className="hint">💵 {t("cashOnDelivery")} — {money(total)}</p>
+                  <p className="hint">{t("cashOnDelivery")} — {money(total)}</p>
                 )}
               </>
             )}
@@ -157,7 +158,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="review-box">
                   <strong>{t("reviewPayment")}</strong>
-                  <p>{form.method === "card" ? `💳 ${t("card")} ···· ${form.card.replace(/\D/g, "").slice(-4)}` : `💵 ${t("cashOnDelivery")}`}</p>
+                  <p>{form.method === "card" ? `${t("card")} ···· ${form.card.replace(/\D/g, "").slice(-4)}` : t("cashOnDelivery")}</p>
                 </div>
                 <div className="review-items">
                   {detailed.map((i) => (

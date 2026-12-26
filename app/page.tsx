@@ -90,13 +90,13 @@ export default function Home() {
 
       <section className="features reveal">
         {[
-          { icon: "🚚", title: t("featShipT"), text: t("featShipX"), href: "/shipping" },
-          { icon: "↩️", title: t("featReturnT"), text: t("featReturnX"), href: "/returns" },
-          { icon: "🧵", title: t("featFabricT"), text: t("featFabricX"), href: "/about" },
-          { icon: "🛡️", title: t("featPayT"), text: t("featPayX"), href: "/privacy" },
+          { title: t("featShipT"), text: t("featShipX"), href: "/shipping" },
+          { title: t("featReturnT"), text: t("featReturnX"), href: "/returns" },
+          { title: t("featFabricT"), text: t("featFabricX"), href: "/about" },
+          { title: t("featPayT"), text: t("featPayX"), href: "/privacy" },
         ].map((f) => (
           <Link key={f.href + f.title} className="feature" href={f.href}>
-            <span>{f.icon}</span><strong>{f.title}</strong><p>{f.text}</p><small>{t("learnMore")} {arrow}</small>
+            <strong>{f.title}</strong><p>{f.text}</p><small>{t("learnMore")} {arrow}</small>
           </Link>
         ))}
       </section>

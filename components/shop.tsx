@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ALL_COLORS, ALL_SIZES, CategoryKey, money, PRODUCTS } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { PageHead, ProductCard } from "./chrome";
+import { Icon } from "./icons";
 
 export type ShopFilter = "all" | "new" | "sale" | CategoryKey;
 
@@ -14,8 +15,13 @@ export function ShopClient({ initial = "all", title, eyebrow }: { initial?: Shop
   const [sizeFilter, setSizeFilter] = useState("");
   const [colorFilter, setColorFilter] = useState("");
   const [maxPrice, setMaxPrice] = useState(260);
+  const [priceInput, setPriceInput] = useState("260");
   const [sort, setSort] = useState("featured");
   const [filtersOpen, setFiltersOpen] = useState(false);
+  useEffect(() => {
+    const q = sessionStorage.getItem("khizana-search");
+    if (q) { setQuery(q); sessionStorage.removeItem("khizana-search"); }
+  }, []);
 
   const cats: { key: ShopFilter; label: string }[] = [
     { key: "all", label: t("all") },
@@ -48,7 +54,7 @@ export function ShopClient({ initial = "all", title, eyebrow }: { initial?: Shop
   }, [category, query, sizeFilter, colorFilter, maxPrice, sort]);
 
   const clearFilters = () => {
-    setCategory(initial); setQuery(""); setSizeFilter(""); setColorFilter(""); setMaxPrice(260); setSort("featured");
+    setCategory(initial); setQuery(""); setSizeFilter(""); setColorFilter(""); setMaxPrice(260); setPriceInput("260"); setSort("featured");
   };
 
   const heading = title || cats.find((c) => c.key === category)?.label || t("shop");
@@ -60,7 +66,7 @@ export function ShopClient({ initial = "all", title, eyebrow }: { initial?: Shop
         <aside className={`sidebar ${filtersOpen ? "open" : ""}`}>
           <div className="sidebar-head">
             <strong>{t("filters")}</strong>
-            <button className="icon-btn sidebar-close" aria-label={t("close")} onClick={() => setFiltersOpen(false)}>✕</button>
+            <button className="icon-btn sidebar-close" aria-label={t("close")} onClick={() => setFiltersOpen(false)}><Icon name="close" /></button>
           </div>
           <div className="filter-group">
             <h4>{t("category")}</h4>
@@ -98,8 +104,13 @@ export function ShopClient({ initial = "all", title, eyebrow }: { initial?: Shop
           </div>
           <div className="filter-group">
             <h4>{t("maxPrice")} {money(maxPrice)}</h4>
-            <input type="range" min={30} max={260} step={5} value={maxPrice}
-              onChange={(e) => setMaxPrice(Number(e.target.value))} aria-label={t("maxPrice")} className="price-range" />
+            <form className="price-form" onSubmit={(e) => { e.preventDefault(); const v = Number(priceInput); if (Number.isFinite(v) && v > 0) setMaxPrice(Math.min(260, Math.max(30, v))); }}>
+              <span className="price-field"><span>$</span>
+                <input type="number" min={30} max={260} step={5} inputMode="numeric" value={priceInput}
+                  onChange={(e) => setPriceInput(e.target.value)} aria-label={t("maxPrice")} />
+              </span>
+              <button type="submit" className="btn btn-olive small">{t("search")}</button>
+            </form>
           </div>
           <button className="btn btn-outline wide" onClick={clearFilters}>{t("clearFilters")}</button>
         </aside>
@@ -108,11 +119,11 @@ export function ShopClient({ initial = "all", title, eyebrow }: { initial?: Shop
         <div className="shop-main">
           <div className="shop-toolbar">
             <label className="search-box grow">
-              <span>⌕</span>
+              <Icon name="search" size={19} />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("searchPlaceholder")} aria-label={t("search")} />
-              {query && <button aria-label={t("clearSearch")} onClick={() => setQuery("")}>✕</button>}
+              {query && <button aria-label={t("clearSearch")} onClick={() => setQuery("")}><Icon name="close" size={17} /></button>}
             </label>
-            <button className="btn btn-outline small filters-toggle" onClick={() => setFiltersOpen(true)}>⚙ {t("filters")}</button>
+            <button className="btn btn-outline small filters-toggle" onClick={() => setFiltersOpen(true)}><Icon name="sliders" size={18} /> {t("filters")}</button>
             <label className="sort-box">{t("sort")}
               <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t("sort")}>
                 <option value="featured">{t("sortFeatured")}</option>
@@ -127,7 +138,7 @@ export function ShopClient({ initial = "all", title, eyebrow }: { initial?: Shop
 
           {filtered.length === 0 ? (
             <div className="empty-state">
-              <span>🧺</span>
+              
               <h3>{t("noResults")}</h3>
               <p>{t("noResultsText")}</p>
               <button className="btn btn-olive" onClick={clearFilters}>{t("viewAllPieces")}</button>

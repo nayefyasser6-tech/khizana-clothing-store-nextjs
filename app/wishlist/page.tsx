@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { PRODUCTS } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import { Icon } from "@/components/icons";
 import { PageHead, ProductCard } from "@/components/chrome";
 
 export default function WishlistPage() {
@@ -14,7 +15,7 @@ export default function WishlistPage() {
       <section className="shop" style={{ marginTop: 0 }}>
         {items.length === 0 ? (
           <div className="empty-state">
-            <span>♡</span>
+            
             <h3>{t("wishlistEmpty")}</h3>
             <p>{t("wishlistEmptyText")}</p>
             <Link className="btn btn-olive" href="/shop">{t("browsePieces")}</Link>
