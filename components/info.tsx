@@ -23,7 +23,7 @@ const CONTENT: Record<string, Block[]> = {
   ],
   privacy: [
     { h: { en: "What we store", ar: "ما الذي نخزّنه" }, p: [
-      { en: "Your bag, wishlist and language choice are stored only in your browser (localStorage) so they survive page refreshes.", ar: "تُحفظ حقيبتك ومفضلتك واختيار لغتك في متصفحك فقط (localStorage) حتى لا تضيع عند تحديث الصفحة." },
+      { en: "Your bag and wishlist are stored only in your browser (localStorage) so they survive page refreshes. Your language choice lasts for this visit only; the store always opens in English.", ar: "تُحفظ حقيبتك ومفضلتك في متصفحك فقط (localStorage) حتى لا تضيع عند تحديث الصفحة. أما اختيار اللغة فيبقى لهذه الزيارة فقط، ويفتح المتجر دائماً بالإنجليزية." },
       { en: "Checkout details you type are used only to display your order confirmation on screen and are never sent to a server.", ar: "بيانات إتمام الشراء التي تكتبها تُستخدم فقط لعرض تأكيد طلبك على الشاشة ولا تُرسل إلى أي خادم." },
     ] },
     { h: { en: "Your choices", ar: "خياراتك" }, p: [

@@ -229,7 +229,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const l = localStorage.getItem("khizana-lang");
+      // Language is session-only: every new visit opens in English.
+      // Clear any value saved by older versions so it can never restore Arabic.
+      localStorage.removeItem("khizana-lang");
+      const l = sessionStorage.getItem("khizana-lang");
       if (l === "ar" || l === "en") setLangState(l);
       const c = localStorage.getItem("khizana-cart");
       const f = localStorage.getItem("khizana-favorites");
@@ -244,7 +247,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    if (loaded) localStorage.setItem("khizana-lang", lang);
+    if (loaded) sessionStorage.setItem("khizana-lang", lang);
   }, [lang, loaded]);
 
   useEffect(() => { if (loaded) localStorage.setItem("khizana-cart", JSON.stringify(cart)); }, [cart, loaded]);
